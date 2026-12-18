@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-CEHRb5k58DEOADkxFgiTkKZ6W34o6ezXhwaey2klc78=' 'sha256-RGc6389VVkok2Z+peFBxmo60P4+GpeMRHXrjvLpEsnU=' 'sha256-ULs0kHF4EunfxXk0umP4F20o6u+YUT+zMhNKRy5yaoM=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://wlzcmdhmmymtxofwnhjf.supabase.co"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-DAWTunoK68C4W4OZYsOLbB1nF8qmMsGdP3WeKHWW3s0=' 'sha256-RGc6389VVkok2Z+peFBxmo60P4+GpeMRHXrjvLpEsnU=' 'sha256-ULs0kHF4EunfxXk0umP4F20o6u+YUT+zMhNKRy5yaoM=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://wlzcmdhmmymtxofwnhjf.supabase.co"><!-- csp:end -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The bloodlines, on record: 16,776 American Pit Bull Terrier pedigrees with COI. Free pairing desk: pick a sire and a dam to see the litter's pedigree and COI.">
@@ -1147,9 +1147,6 @@ body.gk-public .home .join a{background:var(--accent);color:var(--onAccent);font
  body.gk-public .home .h-strip span{font-size:10px}
 }
 
-
-/* Dec 18: pairing desk link in the chart toolbar on shared dog links */
-.gk-controls .desk-cta.gk-desk-link{display:inline-flex;align-items:center;gap:0;min-height:36px;padding:0 14px;border-radius:8px;font:600 14px var(--body);white-space:nowrap}
 /* R3 • record and four-generation workspace; R2 dashboard remains unchanged. */
 .gk-workspace{
  --gk-gridrows:16;--gk-row-min:27px;--gk-col-gap:18px;--gk-row-gap:3px;
@@ -1294,6 +1291,14 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
  .gk-bottom .gk-status{font-size:9.5px}
 }
 
+
+/* Dec 18 test-site changes (Collier's review) */
+.gk-controls .desk-cta.gk-desk-link{display:inline-flex;align-items:center;gap:0;min-height:36px;padding:0 14px;border-radius:8px;font:600 14px var(--body);white-space:nowrap}
+.gk-viewport.frame,.gk-viewport.frame.gk-page-scroll{touch-action:auto}
+h1.gk-subject-name{margin:0}
+.gk-subject-facts{display:block;color:var(--ink2);font:500 10.5px/1.3 Inter,system-ui,sans-serif;margin-top:2px}
+.dog-hero.gk-hero-hidden{display:none!important}
+#detail .gk-record-panel .headtxt>h2,#detail .gk-record-panel .pcards{display:none}
 </style>
 <script>
 /* Pedigree workspace enhancement. Reads rendered cells only; does not access or change pedigree data. */
@@ -1409,7 +1414,7 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
     if (!isVisible(v.wrap)) return;
     const {wrap,frame,ped,stage}=v, cw=wrap.clientWidth || frame.clientWidth;
     if(!cw)return;
-    const vh=window.visualViewport?.height || window.innerHeight;
+    const vh=((window.visualViewport&&visualViewport.scale>1.01)?window.innerHeight:(window.visualViewport?.height||window.innerHeight));
     const toolbarH=v.toolbar.offsetHeight,footH=v.bottom.offsetHeight;
     const inFocus=wrap.classList.contains("gk-focused");
     const available=inFocus?Math.max(100,frame.clientHeight || vh-toolbarH-footH):
@@ -1482,6 +1487,7 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
     const dist=arr=>Math.hypot(arr[0].x-arr[1].x,arr[0].y-arr[1].y);
     const center=arr=>({x:(arr[0].x+arr[1].x)/2,y:(arr[0].y+arr[1].y)/2});
     f.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="touch")return; // Dec 18: phones pinch and pan natively, as on the live site
       if(e.pointerType==="mouse" && e.button!==0)return;
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(pointers.size===1){start={x:e.clientX,y:e.clientY,left:f.scrollLeft,top:f.scrollTop};dragged=false;}
@@ -1516,9 +1522,9 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
     const subject=document.createElement("div");subject.className="gk-subject";
     if(data.photo?.src){const img=document.createElement("img");img.className="gk-thumb";img.src=data.photo.src;img.alt="";subject.append(img);}
     const tx=document.createElement("div");tx.className="gk-subject-text";
-    const name=document.createElement("strong");name.className="gk-subject-name";name.textContent=data.name;
+    const heroOnly=document.body.classList.contains("dogview")&&!frame.closest("#detail");const name=document.createElement(heroOnly?"h1":"strong");name.className="gk-subject-name";name.textContent=data.name;
     const meta=document.createElement("span");meta.className="gk-subject-meta";meta.textContent="4-generation pedigree"+(data.meta?" · "+data.meta:"");
-    tx.append(name,meta);subject.append(tx);
+    tx.append(name,meta);const hero=heroOnly?$(".dog-hero"):null;if(hero){const facts=document.createElement("span");facts.className="gk-subject-facts";const bits=[text($(".dh-aka",hero)),...$$(".dh-tags .tag",hero).map(text),...$$(".dh-stats > div",hero).slice(1).map(d=>(text($("b",d))+" "+text($("span",d))).trim())];facts.textContent=bits.filter(Boolean).join(" · ");tx.append(facts);hero.classList.add("gk-hero-hidden");}subject.append(tx);
     const controls=document.createElement("div");controls.className="gk-controls";controls.setAttribute("role","group");controls.setAttribute("aria-label","Pedigree display controls");
     const fitButton=button("Fit","Fit selected pedigree view to screen"),readButton=button("Read","Show names at 100% zoom");
     const minus=button("−","Zoom out","gk-step"),plus=button("+","Zoom in","gk-step");
@@ -1530,7 +1536,7 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
     for(const [value,label] of [["all","All · 30"],["sire","Sire side · 15"],["dam","Dam side · 15"]]){
       const opt=document.createElement("option");opt.value=value;opt.textContent=label;branch.append(opt);
     }
-    const profileTarget=frame.closest("#detail .card")?.querySelector(":scope > .head") || (document.body.classList.contains("dogview")?$(".dog-hero"):null);
+    const profileTarget=frame.closest("#detail .card")?.querySelector(":scope > .head") || null;
     const profile=profileTarget?button("Profile","Go to dog profile","gk-profile-jump"):null;
     const browse=frame.closest("#detail")?button("Dogs","Browse or search registry dogs"):null;
     if(browse){browse.setAttribute("aria-expanded",String(!indexClosed));browse.setAttribute("aria-controls","viewReg");if(!indexClosed){browse.textContent="Hide dogs";browse.setAttribute("aria-label","Hide registry dog browser");}}
@@ -1593,7 +1599,7 @@ body.gk-member #pairOut table td,body.gk-member #pairOut table th{padding:6px 8p
   document.addEventListener("click",e=>{if(e.target.closest("#viewReg #list [data-id]")){indexClosed=true;schedule();}},true);
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("resize",()=>{schedule();viewers.forEach(v=>layout(v));});
-  window.visualViewport?.addEventListener("resize",()=>viewers.forEach(v=>layout(v)));
+  window.visualViewport?.addEventListener("resize",()=>{if((visualViewport.scale||1)>1.01)return;viewers.forEach(v=>layout(v));});
   document.fonts?.ready.then(()=>viewers.forEach(v=>layout(v)));
   scan();
 })();
