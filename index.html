@@ -1299,6 +1299,9 @@ h1.gk-subject-name{margin:0}
 .gk-subject-facts{display:block;color:var(--ink2);font:500 10.5px/1.3 Inter,system-ui,sans-serif;margin-top:2px}
 .dog-hero.gk-hero-hidden{display:none!important}
 #detail .gk-record-panel .headtxt>h2,#detail .gk-record-panel .pcards{display:none}
+/* Dec 18 (Collier): on the members page the dog's photo, status and actions sit at the top, above the chart */
+#detail .card>.head.gk-record-panel{order:-11}
+#detail .gk-profile-jump,#detail .gk-profile-back{display:none!important}
 </style>
 <script>
 /* Pedigree workspace enhancement. Reads rendered cells only; does not access or change pedigree data. */
