@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-/xx+Q5/h7MrjafkeQ4aPmy4d6FYNykxF0BN1PFpFZZw=' 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-RGc6389VVkok2Z+peFBxmo60P4+GpeMRHXrjvLpEsnU=' 'sha256-ULs0kHF4EunfxXk0umP4F20o6u+YUT+zMhNKRy5yaoM=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://wlzcmdhmmymtxofwnhjf.supabase.co"><!-- csp:end -->
+<!-- csp:start --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; manifest-src 'self'; script-src 'sha256-7FMJAR4MIUTE/xtpDSePzDYWqq6crfOxOgp7oK1B0Z8=' 'sha256-RGc6389VVkok2Z+peFBxmo60P4+GpeMRHXrjvLpEsnU=' 'sha256-ULs0kHF4EunfxXk0umP4F20o6u+YUT+zMhNKRy5yaoM=' 'sha256-UuNqn1Km0N6P+cboPyZ/zlOfxiYjErzulNIyouhP7MI=' 'sha256-mps5tVxMnTStYs43JtpMIb6MHJvHPrPnsqPu6KSgXb8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://wlzcmdhmmymtxofwnhjf.supabase.co"><!-- csp:end -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The bloodlines, on record: 16,776 American Pit Bull Terrier pedigrees with COI. Free pairing desk: pick a sire and a dam to see the litter's pedigree and COI.">
@@ -311,7 +311,7 @@ footer{line-height:1.65}
 </style>
 
 </head>
-<body class="gk-public" data-gk-build="midnight-bronze-r3.10">
+<body class="gk-public" data-gk-build="midnight-bronze-r3.12">
 <!-- testbar:start --><div id="testbar" role="note" style="position:sticky;top:0;z-index:2147483647;background:#B3261E;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px">TEST SITE: not the real Game Dog Registry. Test data and test payments only.</div><!-- testbar:end -->
 <div class="wrap">
   <header class="top-bar">
@@ -1591,6 +1591,118 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
   .frame>.ped:not(.ped7) .c.g1.rep:not(.unk){background:#fff!important;border-color:#BBC3CB!important}
   .reps .rp:is(.r0,.r1,.r2,.r3,.r4){background:#fff!important}
 }
+
+/* GK certificate workspace R3.12 — full-span four-generation chart, compact record masthead and record tabs. */
+.gk-record-masthead-r312,#detail .gk-record-masthead-r312{
+  order:-30;display:flex;align-items:center;gap:12px;position:relative;z-index:5;padding:7px 3px 9px;min-width:0;
+}
+.gk-record-masthead-r312 .gk-subject{flex:1 1 200px;gap:10px;min-width:0}
+.gk-record-masthead-r312 .gk-record-title{color:var(--ink);font:700 clamp(23px,2.5vw,34px)/1.16 Georgia,serif;text-transform:none;letter-spacing:-.025em;margin:0}
+.gk-record-masthead-r312 .gk-record-facts{display:flex;align-items:center;flex-wrap:wrap;font-size:11px;line-height:1.4;gap:3px 0}
+#detail .gk-record-masthead-r312 .gk-header-photo-r38{width:86px;height:65px}
+.gk-own-coi-r312{border-left:1px solid var(--rule);padding-left:15px;flex:none;text-align:center;min-width:75px}
+.gk-own-coi-r312 span{display:block;color:var(--ink2);font-size:10px}
+.gk-own-coi-r312 strong{display:block;color:var(--accent);font:700 clamp(20px,2.25vw,28px)/1.22 Georgia,serif;font-variant-numeric:tabular-nums}
+#detail .gk-record-masthead-r312 .gk-record-actions-r38{flex:none}
+#detail .gk-record-masthead-r312 .gk-record-pair-r38{font-size:0!important;background:var(--accent);color:var(--onAccent)}
+#detail .gk-record-masthead-r312 .gk-record-pair-r38::after{content:"Pair";font:650 12px/1.15 system-ui,sans-serif}
+.gk-record-tabs-r312{order:-29;display:flex;align-items:stretch;gap:0;overflow:auto;scrollbar-width:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent}
+.gk-record-tabs-r312 > a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:41px;min-width:0;padding:7px 20px 6px;color:var(--ink2);font:650 13px/1.2 system-ui,sans-serif;text-decoration:none;border:0;border-bottom:3px solid transparent;white-space:nowrap}
+.gk-record-tabs-r312 > a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);background:linear-gradient(0deg,#d5a86b14,transparent)}
+.gk-record-tabs-r312 > a:hover,.gk-record-tabs-r312 > a:focus-visible{color:var(--accent)}
+.gk-record-tabs-r312 .gk-family-link-text-r38{flex:none}
+.gk-record-tabs-r312 .gk-family-link-r38 + .gk-family-link-r38{border-left:0}
+.gk-record-tabs-r312 .gk-family-arrow-r38{display:none}
+.gk-record-tabs-r312 .gk-family-count-r38{font-size:11px;padding:3px 5px;background:var(--well);border-radius:4px;color:inherit}
+.gk-record-r312.gk-family-active-r38 > .gk-record-masthead-r312,
+.gk-record-r312.gk-family-active-r38 > .gk-record-tabs-r312{display:flex!important}
+.gk-record-r312.gk-family-active-r38 > .gk-record-notices-r38,
+.gk-record-r312.gk-analysis-active-r312 > .gk-record-notices-r38{display:contents!important}
+.gk-record-r312.gk-analysis-active-r312 > :not(.gk-record-masthead-r312,.gk-record-tabs-r312,.gk-analysis-view-r312,.gk-record-notices-r38){display:none!important}
+.gk-analysis-view-r312{display:none;min-width:0}
+.gk-analysis-active-r312 > .gk-analysis-view-r312{display:grid!important;gap:10px}
+.gk-analysis-view-r312 .gk-analysis-title-r312{font:700 23px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;margin:0}
+.gk-analysis-view-r312 > .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:9px}
+.gk-analysis-view-r312 > .tri > .subc,.gk-analysis-view-r312 > .cardsec,.gk-repeat-analysis-r312{padding:12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;min-width:0}
+.gk-repeat-analysis-r312 h3{font:700 17px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;margin:0 0 8px}
+.gk-repeat-table-r312{width:100%;border-collapse:collapse;table-layout:auto;font-size:12px}
+.gk-repeat-table-r312 td,.gk-repeat-table-r312 th{padding:7px 5px;border-bottom:1px solid var(--rule);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.gk-repeat-table-r312 td:first-child,.gk-repeat-table-r312 th:first-child{text-align:left}
+.gk-repeat-table-r312 th{font-size:11px;color:var(--ink2)}
+#viewReg:has(#detail .gk-analysis-active-r312){grid-template-columns:minmax(0,1fr)!important}
+#viewReg:has(#detail .gk-analysis-active-r312) .idx{display:none!important}
+.gk-record-r312 .gk-family-subject-r38{display:none}
+.gk-record-r312 .gk-sibling-cats-r38{gap:8px;border:0;background:transparent}
+.gk-record-r312 .gk-sibling-cats-r38 > a{border:1px solid var(--rule);border-left:3px solid var(--gk-sireline);border-radius:6px;background:var(--gk-sire)}
+.gk-record-r312 .gk-sibling-cats-r38 > a+ a{border-left:3px solid var(--gk-damline);background:var(--gk-dam)}
+.gk-record-r312 .gk-chart-section > .pubbar[hidden]{display:none!important}
+.gk-certificate-r312 .gk-chart-title-r312{display:flex;gap:5px;min-width:0;align-items:baseline}
+.gk-chart-title-r312 h3{font:700 16px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;margin:0}
+.gk-chart-name-r312{display:none;color:var(--ink2);font-size:11px;overflow-wrap:anywhere}
+.gk-focused .gk-chart-name-r312{display:block}
+.gk-depth-r312 .seg{display:flex;gap:3px;margin:0}
+.gk-depth-r312 .seg button{min-height:34px;flex:1;font-size:12px}
+.gk-certificate-r312{--gk-col-gap:3px;--gk-row-gap:2px;--gk-name:13px}
+.gk-certificate-r312 .gk-stage>.ped{grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1.16fr) minmax(0,1.30fr)!important;gap:2px 3px!important;padding:4px!important}
+.gk-certificate-r312 .gk-connectors{display:none!important}
+.gk-certificate-r312 .gk-stage>.ped .ph{border-radius:2px;background:var(--deep);border-bottom:2px solid var(--accentB);font-size:11.5px!important}
+.gk-certificate-r312 .gk-stage>.ped .c,
+.gk-certificate-r312 .gk-stage>.ped .c.gk-repeated:is(.r0,.r1,.r2,.r3,.r4),
+.gk-certificate-r312 .gk-stage>.ped .c.gk-repeated.gk-dam{
+  align-self:stretch!important;justify-content:center;border:0!important;border-left:3px solid var(--gk-sireline)!important;border-radius:2px!important;box-shadow:none!important;
+}
+.gk-certificate-r312 .gk-stage>.ped .c.gk-dam,
+.gk-certificate-r312 .gk-stage>.ped .c.gk-dam.gk-repeated:is(.r0,.r1,.r2,.r3,.r4){border-left-color:var(--gk-damline)!important}
+.gk-certificate-r312 .gk-stage>.ped .c.unk{border-left-color:var(--line3)!important}
+.gk-certificate-r312 .gk-stage>.ped .c:hover:not(.unk){border-left-color:var(--accent)!important;text-decoration:underline}
+.gk-certificate-r312 .gk-stage>.ped .c.gk-gen-1 .sd{display:block!important;color:var(--ink2);font:700 10px/1.12 system-ui,sans-serif;letter-spacing:.06em;margin-bottom:5px}
+.gk-certificate-r312 .gk-stage>.ped .c.gk-gen-1 .nm{font-size:calc(var(--gk-name) + 4px)!important}
+.gk-certificate-r312 .gk-stage>.ped .c.gk-gen-2 .nm{font-size:calc(var(--gk-name) + 2px)!important}
+.gk-certificate-r312 .gk-stage>.ped .c[hidden]{display:none!important}
+.gk-certificate-r312.gk-tracing-r312 .gk-stage>.ped .c:not(.gk-trace-match-r312)>.nm{color:var(--ink2)!important;opacity:.52}
+.gk-certificate-r312.gk-tracing-r312 .c.gk-trace-match-r312>.nm{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.gk-repeat-strip-r312{padding:8px 10px;border-top:1px solid var(--rule);background:var(--paper)}
+.gk-repeat-top-r312{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.gk-repeat-top-r312 h3{font:650 13px/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0}
+.gk-repeat-buttons-r312{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.gk-repeat-buttons-r312 .gk-control{min-height:32px;background:var(--well);font:600 11px/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;white-space:normal;padding:5px 7px;text-align:left}
+.gk-repeat-buttons-r312 .gk-control[aria-pressed="true"]{border-color:currentColor;text-decoration:underline}
+.gk-repeat-message-r312{font-size:11px;color:var(--ink2);margin:6px 0 0}
+.gk-repeat-clear-r312{min-height:30px;font-size:11px}
+.gk-repeat-clear-r312[hidden],.gk-focused .gk-repeat-strip-r312{display:none!important}
+.gk-trace-r312.r0,.gk-repeat-name-r312.r0{color:var(--gk-repeat-0)!important}
+.gk-trace-r312.r1,.gk-repeat-name-r312.r1{color:var(--gk-repeat-1)!important}
+.gk-trace-r312.r2,.gk-repeat-name-r312.r2{color:var(--gk-repeat-2)!important}
+.gk-trace-r312.r3,.gk-repeat-name-r312.r3{color:var(--gk-repeat-3)!important}
+.gk-trace-r312.r4,.gk-repeat-name-r312.r4{color:var(--gk-repeat-4)!important}
+@media(max-width:760px){
+ .gk-record-masthead-r312,#detail .gk-record-masthead-r312{gap:6px;flex-wrap:wrap;padding:5px 0}
+ .gk-record-masthead-r312 .gk-record-title{font-size:21px}
+ #detail .gk-record-masthead-r312 .gk-header-photo-r38{width:49px;height:49px}
+ .gk-record-masthead-r312 .gk-subject{gap:6px;flex:1 1 160px}
+ .gk-record-masthead-r312 .gk-record-facts{font-size:10px}
+ .gk-own-coi-r312{min-width:57px;padding-left:6px}.gk-own-coi-r312 strong{font-size:20px}
+ #detail .gk-record-masthead-r312 .gk-record-actions-r38{flex:1 1 100%;justify-content:flex-start;margin-left:55px}
+ .gk-record-tabs-r312>a{font-size:11px;flex:1;padding:6px 5px;gap:3px;min-height:40px}
+ .gk-record-tabs-r312 .gk-family-count-r38{font-size:10px;padding:3px 4px}
+ .gk-certificate-r312 .gk-toolbar{grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 6px}
+ .gk-certificate-r312 .gk-chart-title-r312 h3{font-size:14px}
+ .gk-certificate-r312 .gk-controls.gk-compact-controls-r39{justify-content:space-between}
+ .gk-repeat-strip-r312{padding:7px 6px}
+ .gk-repeat-table-r312{font-size:11px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .gk-certificate-r312.gk-focused .gk-toolbar{grid-template-columns:minmax(0,1fr) auto}
+ .gk-certificate-r312.gk-focused .gk-chart-name-r312{display:none}
+}
+@media print{
+ .gk-record-masthead-r312{color:#1B2430!important}
+ .gk-record-tabs-r312,.gk-repeat-strip-r312{display:none!important}
+ .gk-certificate-r312 .gk-stage>.ped .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+.gk-analysis-view-r312 .gk-analysis-tables-r38 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.gk-analysis-view-r312 .gk-analysis-tables-r38 .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 /* Pedigree workspace enhancement. Reads rendered cells only; does not access or change pedigree data. */
@@ -1668,6 +1780,7 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     return {name:text($(".dh-name",hero))||text($("#title"))||"Dog record",kind:"public-record",facts,meta:facts.join(" · "),hero,photo:null};
   }
   function draw(v) {
+    if(v.wrap.classList.contains("gk-certificate-r312"))return;
     const {ped,canvas} = v;
     const w = ped.offsetWidth, h = ped.offsetHeight;
     const dpi = Math.min(2, window.devicePixelRatio || 1);
@@ -1717,9 +1830,9 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     const compact=available<365 && cw>=600;
     wrap.classList.toggle("gk-density-compact",compact);
     wrap.classList.toggle("gk-width-narrow",portrait && rows===8);
-    const minWidth=rows===8?(portrait?430:640):(compact?760:880);
+    const minWidth=rows===8?(portrait?430:640):(compact?720:780);
     let width=Math.max(minWidth,cw);
-    let minRow=compact?18:26;
+    let minRow=compact?18:27;
     wrap.style.setProperty("--gk-header-h",portrait&&rows===8?"34px":compact?"22px":"25px");
     function measure() {
       wrap.style.setProperty("--gk-row-min",minRow+"px");
@@ -1991,7 +2104,7 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
 
   // Family navigation uses query parameters in the current dog URL, leaving the application's
   // existing hash router intact. Full siblings are included in both matching parent categories.
-  const gkFamilyRoutes=new Set(["siblings","same-sire","same-dam","offspring"]);
+  const gkFamilyRoutes=new Set(["siblings","same-sire","same-dam","offspring","analysis"]);
   const gkFamilyKey=()=>location.hash.slice(1);
   function gkFamilyURL(route){
     const url=new URL(location.href);
@@ -2110,8 +2223,9 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     for(const root of document.querySelectorAll(".gk-family-root-r38")){
       const view=root.querySelector(":scope > .gk-family-view-r38");
       if(!view){root.classList.remove("gk-family-root-r38","gk-family-active-r38");delete root.dataset.gkFamilyCurrent;continue;}
+      if(syncRecordR312(root,route,focus))continue;
       // Don't reactivate an old, hidden registry tab or a different dog.
-      const active=!!route&&!root.closest("[hidden]");
+      const active=!!route&&route!=="analysis"&&!root.closest("[hidden]");
       const changed=root.classList.contains("gk-family-active-r38")!==active||root.dataset.gkFamilyCurrent!==(active?route:"");
       root.classList.toggle("gk-family-active-r38",active);
       root.dataset.gkFamilyCurrent=active?route:"";
@@ -2197,12 +2311,171 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     for(const menu of document.querySelectorAll(".gk-view-menu-r39[open]"))if(!menu.contains(e.target))menu.open=false;
   });
 
+  // GK certificate workspace R3.12 — rendered-record UI only.
+  function mastheadR312(root,toolbar,subject,meta,controls){
+    if(!root||root.querySelector(":scope > .gk-record-masthead-r312"))return;
+    // Member actions must have been relocated successfully before hiding/rearranging anything.
+    if(root.closest("#detail")&&!root.classList.contains("gk-member-r38"))return;
+    const mast=gkEl("header","gk-record-masthead-r312 gk-record-toolbar-r38");
+    const name=compactText(subject.querySelector(".gk-record-title"));
+    mast.append(subject);
+    const coi=meta.querySelector(".gk-coi");
+    if(coi){
+      const value=compactText(coi).replace(/^COI\s*/i,"");
+      const box=gkEl("div","gk-own-coi-r312");
+      box.append(gkEl("span","","Own COI"),gkEl("strong","",value||"—"));
+      coi.remove();mast.append(box);
+    }
+    const actions=toolbar.querySelector(":scope > .gk-record-actions-r38");
+    if(actions)mast.append(actions);
+    root.prepend(mast);
+    if(controls){
+      const heading=gkEl("div","gk-chart-title-r312");
+      heading.append(gkEl("h3","","4-generation pedigree"),gkEl("span","gk-chart-name-r312",name));
+      toolbar.prepend(heading);
+      // Keep the real 4/7-generation controls and delegated data-cg handler.
+      const section=toolbar.closest(".cardsec");
+      const pubbar=section?.querySelector(":scope > .pubbar");
+      const depth=pubbar?.querySelector(".seg");
+      const popup=controls.querySelector(".gk-view-popup-r39");
+      if(depth&&popup){
+        const field=gkEl("div","gk-view-field-r39 gk-depth-r312");
+        field.append(gkEl("span","gk-view-label-r39","Pedigree depth"),depth);
+        popup.append(field);pubbar.hidden=true;
+      }
+    }else toolbar.remove();
+  }
+  function repeatInfoR312(ped){
+    const groups=new Map();
+    for(const c of $$(".c[data-id]",ped)){
+      if(c.classList.contains("unk"))continue;
+      const nm=c.querySelector(".nm");if(!nm)continue;
+      if(!groups.has(c.dataset.id)){
+        const copy=nm.cloneNode(true);
+        copy.querySelector(".rg")?.remove();
+        const color=["r0","r1","r2","r3","r4"].find(k=>c.classList.contains(k))||"r0";
+        groups.set(c.dataset.id,{id:c.dataset.id,name:compactText(copy),color,cells:[]});
+      }
+      groups.get(c.dataset.id).cells.push(c);
+    }
+    return [...groups.values()].filter(g=>g.cells.length>1).sort((a,b)=>b.cells.length-a.cells.length);
+  }
+  function repeatStripR312(v){
+    v.repeatInfo=repeatInfoR312(v.ped);
+    if(!v.repeatInfo.length)return;
+    const bar=gkEl("section","gk-repeat-strip-r312");
+    const title=gkEl("div","gk-repeat-top-r312");
+    title.append(gkEl("h3","","Repeated ancestors · 4 generations"));
+    const clear=button("Clear","Clear ancestor trace","gk-repeat-clear-r312");clear.hidden=true;title.append(clear);
+    const buttons=gkEl("div","gk-repeat-buttons-r312");
+    const msg=gkEl("p","gk-repeat-message-r312","Select a name to trace its positions. Select a chart cell to open its record.");
+    msg.setAttribute("aria-live","polite");
+    let selected=null;
+    const choose=group=>{
+      selected=selected===group?null:group;
+      v.wrap.classList.toggle("gk-tracing-r312",!!selected);
+      for(const c of $$(".c",v.ped))c.classList.toggle("gk-trace-match-r312",!!selected&&c.dataset.id===selected.id);
+      for(const g of v.repeatInfo)g.button.setAttribute("aria-pressed",String(g===selected));
+      clear.hidden=!selected;
+      msg.textContent=selected?selected.name+" · "+selected.cells.length+" positions in all four generations.":"Select a name to trace its positions. Select a chart cell to open its record.";
+    };
+    for(const group of v.repeatInfo){
+      const b=button(group.name+" ×"+group.cells.length,"Trace "+group.name+" ("+group.cells.length+" occurrences)","gk-trace-r312 "+group.color);
+      b.setAttribute("aria-pressed","false");group.button=b;b.addEventListener("click",()=>choose(group));buttons.append(b);
+    }
+    clear.addEventListener("click",()=>{if(selected)choose(selected);});
+    bar.append(title,buttons,msg);v.wrap.append(bar);
+    const hint=v.wrap.nextElementSibling;
+    if(hint?.matches(".hint")&&/^Repeated in four generations:/i.test(compactText(hint)))hint.hidden=true;
+  }
+  function analysisR312(root,info){
+    const view=gkEl("section","gk-analysis-view-r312");
+    const actual=Array.from(root.children).filter(el=>el.matches(".gk-analysis-r38,.gk-analysis-tables-r38,.gk-analysis-more-r38,.tri")||compactText(el.querySelector(":scope > h3"))==="Parental breakdown");
+    if(!actual.some(el=>el.classList.contains("gk-analysis-r38")))view.append(gkEl("h2","gk-analysis-title-r312","Pedigree analysis"));
+    for(const el of actual){el.classList.add("gk-analysis-part-r312");view.append(el);}
+    if(info){
+      const section=gkEl("section","gk-repeat-analysis-r312");
+      section.append(gkEl("h3","","Repeated ancestors · 4 generations"));
+      if(info.length){
+        const table=gkEl("table","gk-repeat-table-r312"),head=gkEl("thead"),row=gkEl("tr");
+        for(const name of ["Ancestor","Sire side","Dam side","Total"])row.append(gkEl("th","",name));
+        head.append(row);table.append(head);
+        const body=gkEl("tbody");
+        for(const group of info){
+          const tr=gkEl("tr"),sire=group.cells.filter(c=>Number(c.dataset.gkRow)<10).length;
+          tr.append(gkEl("td","gk-repeat-name-r312 "+group.color,group.name),gkEl("td","",String(sire)),gkEl("td","",String(group.cells.length-sire)),gkEl("td","",String(group.cells.length)));
+          body.append(tr);
+        }
+        table.append(body);section.append(table);
+      }else section.append(gkEl("p","hint","No known dog repeats within the displayed four generations."));
+      section.append(gkEl("p","hint","Counts are occurrences in the displayed pedigree, not genetic contribution percentages or COI."));
+      view.append(section);
+    }
+    if(!actual.length&&!info)view.append(gkEl("p","hint","No additional analysis is displayed for this record."));
+    // Keep the original registry repetition links, without duplicating the new trace strip.
+    const original=root.querySelector(":scope > .gk-chart-section > .reps");
+    if(original&&info){
+      const links=gkEl("details","gk-analysis-more-r38");
+      links.append(gkEl("summary","","Open repeated ancestor records"),original);
+      view.append(links);
+    }
+    root.append(view);
+  }
+  function installTabsR312(root){
+    const nav=root.querySelector(":scope > .gk-family-nav-r38");
+    if(!nav||nav.classList.contains("gk-record-tabs-r312")||!root.querySelector(":scope > .gk-record-masthead-r312"))return;
+    const v=[...viewers].find(v=>root.contains(v.wrap));
+    analysisR312(root,v?.repeatInfo);
+    nav.classList.add("gk-record-tabs-r312");nav.setAttribute("aria-label","Dog record sections");
+    nav.prepend(gkFamilyLink("record","Pedigree","gk-record-tab-r312"));
+    nav.append(gkFamilyLink("analysis","Analysis","gk-record-tab-r312"));
+    root.classList.add("gk-record-r312");
+  }
+  function syncRecordR312(root,route,focus){
+    const view=root.querySelector(":scope > .gk-family-view-r38");
+    if(!view||!root.querySelector(":scope > .gk-record-tabs-r312"))return false;
+    const active=root.closest("[hidden]")?null:route;
+    const family=!!active&&active!=="analysis",analysis=active==="analysis";
+    const changed=root.dataset.gkFamilyCurrent!==(active||"");
+    root.classList.toggle("gk-family-active-r38",family);
+    root.classList.toggle("gk-analysis-active-r312",analysis);
+    root.dataset.gkFamilyCurrent=active||"";
+    for(const p of view.children){
+      const show=family&&p.dataset.gkFamilyPage===active;
+      if(p.hidden===show)p.hidden=!show;
+    }
+    const tab=active==="same-sire"||active==="same-dam"?"siblings":active||"record";
+    for(const a of root.querySelector(":scope > .gk-record-tabs-r312").children){
+      if(a.dataset.gkFamilyRoute===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    }
+    if(focus&&changed&&!root.closest("[hidden]"))requestAnimationFrame(()=>{
+      const h=family?view.querySelector("section:not([hidden]) h1"):analysis?root.querySelector(".gk-analysis-view-r312 h2"):root.querySelector(".gk-record-title");
+      window.scrollTo(0,0);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+    });
+    if(changed&&!family&&!analysis)requestAnimationFrame(()=>{for(const v of viewers)if(root.contains(v.wrap)&&!browserPinched())layout(v);});
+    return true;
+  }
+  function scanR312(){
+    for(const root of document.querySelectorAll("#detail > .card,#out")){
+      const seven=root.querySelector(":scope > .gk-record-header-7-r38");
+      if(seven){
+        const subject=seven.querySelector(".gk-subject"),meta=seven.querySelector(".gk-record-facts");
+        if(subject&&meta)mastheadR312(root,seven,subject,meta,null);
+      }
+      installTabsR312(root);
+      if(!root.querySelector(":scope > .gk-record-masthead-r312")){
+        root.classList.remove("gk-record-r312","gk-analysis-active-r312");
+      }
+    }
+    syncFamilyR38(false);
+  }
+
   function enhance(frame){
     const ped=$(":scope > .ped:not(.ped7)",frame);if(!ped)return;
     const data=subjectFor(frame);
     const section=frame.closest(".blk,.cardsec") || frame.closest("#pairOut > section");
     if(section)section.classList.add("gk-chart-section");
-    const wrap=document.createElement("section");wrap.className="gk-workspace";wrap.setAttribute("aria-label","Four-generation pedigree");
+    const wrap=document.createElement("section");wrap.className="gk-workspace gk-certificate-r312";wrap.setAttribute("aria-label","Four-generation pedigree");
     const toolbar=document.createElement("div");toolbar.className="gk-toolbar";
     const subject=document.createElement("div");subject.className="gk-subject";
     if(data.photo?.src){const img=document.createElement("img");img.className="gk-thumb";img.src=data.photo.src;img.alt="";subject.append(img);}
@@ -2258,6 +2531,9 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     const v={wrap,toolbar,frame,ped,stage,canvas,bottom,zoom,status,fitButton,readButton,regButton,full,browse,branch:"all",mode:"fit",scale:1};
     branch.addEventListener("change",()=>branchView(v,branch.value));
     if(profileTarget)compactMemberR38(profileTarget,toolbar,subject,meta,controls);
+    const recordRoot=data.kind==="member-record"?frame.closest("#detail .card"):data.kind==="public-record"?frame.closest("#out"):null;
+    if(recordRoot)mastheadR312(recordRoot,toolbar,subject,meta,controls);
+    repeatStripR312(v);
     viewers.add(v);
     fitButton.onclick=()=>updateMode(v,"fit");readButton.onclick=()=>updateMode(v,"read");
     minus.onclick=()=>zoomAt(v,v.scale*.8);plus.onclick=()=>zoomAt(v,v.scale*1.25);
@@ -2274,6 +2550,7 @@ body.gk-member #detail .gk-record-details .meta{margin-top:8px;gap:5px 10px;flex
     for(const v of viewers){if(!v.wrap.isConnected){if(focused===v)closeFocus(false);v.ro.disconnect();viewers.delete(v);}}
     $$(".frame").forEach(f=>{if(!f.classList.contains("gk-viewport")&&$(":scope > .ped:not(.ped7)",f))enhance(f);});
     scanR38();
+    scanR312();
     const active=[...viewers].filter(v=>isVisible(v.wrap));
     document.body.classList.toggle("gk-chart-page",active.length>0);
     const reg=$("#viewReg");
